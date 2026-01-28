@@ -9,24 +9,21 @@ const CategoryList = ["all", ...new Set(data.map((item) => item.category))];
 const App = () => {
   const [menu, setMenu] = useState(data);
   const [categories, setCategories] = useState(CategoryList);
-  const [category, setCategory] = useState("all");
 
-  const changeCategory = (category)=>{
-    setCategory(category)
-  }
-
-  useEffect(() => {
-    const newMenu = data.filter((item) => item.category === category || category === "all");
+  const changeCategory = (category) => {
+    const newMenu = data.filter(
+      (item) => item.category === category || category === "all",
+    );
 
     setMenu(newMenu);
-  }, [category]);
+  };
 
   return (
     <main>
       <section className="menu">
         <Title />
       </section>
-      <Categories categories={categories} changeCategory={changeCategory}/>
+      <Categories categories={categories} changeCategory={changeCategory} />
       <Menu menu={menu} />
     </main>
   );
