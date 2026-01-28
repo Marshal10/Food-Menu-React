@@ -1,10 +1,10 @@
-import MenuItem from "./MenuItem"
+import MenuItem from "./MenuItem";
 
 const Menu = ({ menu }) => {
   return (
     <div className="section-center">
       {menu.map((item) => {
-        return <MenuItem key={item.id} {...item}/>
+        return <MenuItem key={item.id} {...item} />;
       })}
     </div>
   );
